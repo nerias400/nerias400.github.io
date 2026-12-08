@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" class="tomato-svg">
+  <defs>
+    <radialGradient id="bodyGrad" cx="0.35" cy="0.3" r="0.85">
+      <stop offset="0%" stop-color="#FF8F8F"/>
+      <stop offset="55%" stop-color="#FF6B6B"/>
+      <stop offset="100%" stop-color="#E85555"/>
+    </radialGradient>
+    <radialGradient id="shineGrad" cx="0.3" cy="0.25">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cheekGrad">
+      <stop offset="0%" stop-color="#FFB6B6" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFB6B6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+  </defs>
+
+  <!-- Ombre au sol -->
+  <ellipse cx="70" cy="128" rx="32" ry="5" fill="#000" opacity="0.12" filter="url(#softShadow)"/>
+
+  <!-- ===== CORPS ===== -->
+  <g class="tomato-body">
+    <!-- Corps principal -->
+    <ellipse cx="70" cy="82" rx="46" ry="42" fill="url(#bodyGrad)"/>
+    <!-- Reflet principal -->
+    <ellipse cx="52" cy="62" rx="16" ry="11" fill="url(#shineGrad)"/>
+
+    <!-- Feuilles -->
+    <g class="leaves">
+      <ellipse cx="70" cy="30" rx="9" ry="5" fill="#2ECC71"/>
+      <ellipse cx="55" cy="34" rx="8" ry="4.5" fill="#27AE60" transform="rotate(-25 55 34)"/>
+      <ellipse cx="85" cy="34" rx="8" ry="4.5" fill="#27AE60" transform="rotate(25 85 34)"/>
+      <rect x="68" y="16" width="4" height="16" rx="2" fill="#8B5A2B"/>
+    </g>
+
+    <!-- Joues -->
+    <ellipse cx="44" cy="92" rx="7" ry="4" fill="url(#cheekGrad)"/>
+    <ellipse cx="96" cy="92" rx="7" ry="4" fill="url(#cheekGrad)"/>
+
+    <!-- ===== YEUX OUVERTS (état focus) ===== -->
+    <g class="eyes-open">
+      <ellipse cx="54" cy="78" rx="5.5" ry="6.5" fill="#2C3E50"/>
+      <ellipse cx="86" cy="78" rx="5.5" ry="6.5" fill="#2C3E50"/>
+      <circle cx="56" cy="76" r="2" fill="#FFFFFF"/>
+      <circle cx="88" cy="76" r="2" fill="#FFFFFF"/>
+    </g>
+
+    <!-- ===== YEUX QUI CLIGNENT (superposés, masqués par défaut) ===== -->
+    <g class="eyes-blink" opacity="0">
+      <path d="M48 78 Q54 82 60 78" stroke="#2C3E50" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M80 78 Q86 82 92 78" stroke="#2C3E50" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- ===== YEUX CLIN D'ŒIL (un œil fermé, l'autre ouvert) ===== -->
+    <g class="eyes-wink" opacity="0">
+      <path d="M48 78 Q54 82 60 78" stroke="#2C3E50" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="86" cy="78" rx="5.5" ry="6.5" fill="#2C3E50"/>
+      <circle cx="88" cy="76" r="2" fill="#FFFFFF"/>
+    </g>
+
+    <!-- ===== BOUCHE (états) ===== -->
+    <!-- Sourire neutre (idle / focus) -->
+    <path class="mouth mouth-idle" d="M60 98 Q70 104 80 98" stroke="#2C3E50" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- Grand sourire (félicitations) -->
+    <path class="mouth mouth-happy" d="M56 96 Q70 112 84 96" stroke="#2C3E50" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0"/>
+    <!-- Concentration (ligne droite) -->
+    <path class="mouth mouth-focus" d="M62 100 L78 100" stroke="#2C3E50" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0"/>
+    <!-- Bâillement (pause) -->
+    <ellipse class="mouth mouth-yawn" cx="70" cy="102" rx="6" ry="7" fill="#2C3E50" opacity="0"/>
+  </g>
+
+  <!-- ===== LIVRE (visible en mode focus "lecture") ===== -->
+  <g class="book" opacity="0">
+    <!-- Couverture -->
+    <path d="M40 108 L70 104 L100 108 L100 122 L70 118 L40 122 Z" fill="#4ECDC4"/>
+    <!-- Pages -->
+    <path d="M44 110 L70 106 L96 110 L96 120 L70 116 L44 120 Z" fill="#FFF8E7"/>
+    <!-- Ligne centrale -->
+    <line x1="70" y1="106" x2="70" y2="116" stroke="#D4C9A8" stroke-width="1"/>
+    <!-- Lignes de texte -->
+    <line x1="48" y1="112" x2="66" y2="111" stroke="#C4B896" stroke-width="0.8"/>
+    <line x1="48" y1="115" x2="66" y2="114" stroke="#C4B896" stroke-width="0.8"/>
+    <line x1="74" y1="111" x2="92" y2="112" stroke="#C4B896" stroke-width="0.8"/>
+    <line x1="74" y1="114" x2="92" y2="115" stroke="#C4B896" stroke-width="0.8"/>
+  </g>
+
+  <!-- ===== FOURNEAU / COCOTTE (visible en mode focus "cuisine") ===== -->
+  <g class="stove" opacity="0">
+    <!-- Flamme -->
+    <path d="M70 130 Q66 122 70 118 Q72 122 74 118 Q78 124 70 130 Z" fill="#FF8C42"/>
+    <path d="M70 129 Q68 124 70 121 Q71 124 72 121 Q74 125 70 129 Z" fill="#FFE66D"/>
+    <!-- Cocotte -->
+    <path d="M52 118 L88 118 L86 112 Q70 108 54 112 Z" fill="#E85555"/>
+    <ellipse cx="70" cy="108" rx="4" ry="2.5" fill="#C33A3A"/>
+    <!-- Anses -->
+    <path d="M48 114 Q44 114 44 110" stroke="#C33A3A" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M92 114 Q96 114 96 110" stroke="#C33A3A" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Vapeur -->
+    <path class="steam" d="M62 104 Q60 100 62 96" stroke="#B0B8C4" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <path class="steam" d="M70 102 Q68 98 70 94" stroke="#B0B8C4" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <path class="steam" d="M78 104 Q76 100 78 96" stroke="#B0B8C4" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- ===== BULLE DE PENSÉE / ZZZ (pause) ===== -->
+  <g class="zzz" opacity="0">
+    <text x="100" y="40" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#7A8699">z</text>
+    <text x="110" y="28" font-family="Poppins, sans-serif" font-weight="700" font-size="18" fill="#7A8699">Z</text>
+    <text x="124" y="14" font-family="Poppins, sans-serif" font-weight="700" font-size="22" fill="#7A8699">Z</text>
+  </g>
+</svg>
